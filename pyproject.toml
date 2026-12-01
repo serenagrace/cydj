@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cydj"
+version = "0.1.0"
+description = "Discord voice music plugin for Cynthia"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "cynthia>=1.10.2,<2",
+    "discord-py[voice]",
+    "rapidfuzz",
+    "yt-dlp",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "black", "isort"]
+
+[tool.cynthia.plugin]
+api = 1
+name = "cydj"
+requires = []
+applications = ["cydj.applications"]
+daemons = []
+cogs = ["cydj.cog"]
+
+[tool.setuptools.packages.find]
+include = ["cydj*"]
+
+[tool.isort]
+profile = "black"
+py_version = 311
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
