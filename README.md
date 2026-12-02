@@ -49,4 +49,7 @@ then install CyDJ with `python -m pip install -e ".[dev]"`. Run tests with
 `python -m pytest`. Tests use simulated voice connections and do not require
 Discord or YouTube access.
 
+To bump the package version, run `python bin/bump_version.py patch` (or
+`minor`, `major`, or an explicit `X.Y.Z`); add `--dry-run` to preview it.
+
 CyDJ is licensed under GPL-3.0-or-later.
