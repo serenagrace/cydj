@@ -61,4 +61,8 @@ then install CyDJ with `python -m pip install -e ".[dev]"`. Run tests with
 `python -m pytest`. Tests use simulated voice connections and do not require
 Discord or YouTube access.
 
+Run `env/bin/pre-commit install --install-hooks` to enable formatting checks on
+commits and pushes. Activate `env` before running `bin/black.sh` to format the
+project.
+
 CyDJ is licensed under GPL-3.0-or-later.
