@@ -1,5 +1,8 @@
 # CyDJ
 
+[![Cynthia](https://img.shields.io/github/v/release/serenagrace/cynthia?label=Cynthia)](https://github.com/serenagrace/cynthia)
+[![Tests](https://github.com/serenagrace/cydj/actions/workflows/tests.yml/badge.svg)](https://github.com/serenagrace/cydj/actions/workflows/tests.yml)
+
 CyDJ is an optional Discord voice music plugin for Cynthia. It requires Cynthia
 with API 1 plugin support, Python 3.11, FFmpeg and Opus. It runs playback in
 Cynthia's bot process because Discord voice connections cannot be shared with a
