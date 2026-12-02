@@ -10,7 +10,17 @@ daemon.
 
 ## Installation
 
-Add CyDJ to Cynthia's `plugins.toml`:
+Install FFmpeg and the Opus runtime:
+
+```bash
+# Debian / Ubuntu
+sudo apt install ffmpeg libopus0
+
+# Arch Linux
+sudo pacman -S ffmpeg opus
+```
+
+Install Cynthia with Python 3.11 and add CyDJ to `plugins.toml`:
 
 ```toml
 [[plugins]]
@@ -20,8 +30,7 @@ repository = "https://github.com/serenagrace/cydj.git"
 
 Restart Cynthia in its non-root virtual environment to install and load CyDJ.
 See Cynthia's plugin guide for trust, installation and updates. Removing the
-entry disables music commands and the cog on restart. The `cydj` package
-declares its Python dependencies; install system FFmpeg and Opus separately.
+entry disables music commands and the cog on restart.
 
 Add `music` to `allowed_commands` in the relevant global or guild permissions.
 The bot also needs Connect and Speak permissions in the user's voice channel.
@@ -51,8 +60,5 @@ Install Cynthia and test dependencies in a Python 3.11 virtual environment,
 then install CyDJ with `python -m pip install -e ".[dev]"`. Run tests with
 `python -m pytest`. Tests use simulated voice connections and do not require
 Discord or YouTube access.
-
-To bump the package version, run `python bin/bump_version.py patch` (or
-`minor`, `major`, or an explicit `X.Y.Z`); add `--dry-run` to preview it.
 
 CyDJ is licensed under GPL-3.0-or-later.
