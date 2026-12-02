@@ -23,10 +23,12 @@ sudo pacman -S ffmpeg opus
 Install Cynthia with Python 3.11 and add CyDJ to `plugins.toml`:
 
 ```toml
-[[plugins]]
-name = "cydj"
-repository = "https://github.com/serenagrace/cydj.git"
+plugins = ["serenagrace/cydj"]
 ```
+
+Shorthand requires Cynthia 2.0.3 or later. Merge entries into your existing
+`plugins` array. Older hosts require explicitly named `[[plugins]]`
+entries with full GitHub URLs.
 
 Restart Cynthia in its non-root virtual environment to install and load CyDJ.
 See Cynthia's plugin guide for trust, installation and updates. Removing the
