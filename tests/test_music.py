@@ -1,11 +1,13 @@
 import asyncio
 from types import SimpleNamespace
+from unittest.mock import AsyncMock
 
 import discord
 import pytest
 from cynthia.bot.applications.tree import CommandTree
 from cynthia.context.perms import PermsLoader
 from discord import app_commands
+from host_support import cynthia_host
 
 from cydj import applications as music_app
 from cydj import player as music
@@ -106,6 +108,26 @@ class FakeVoice:
 
     def resume(self):
         self.paused = False
+
+
+def test_pause_uses_real_cynthia_host_and_music_manager(cynthia_host):
+    async def run():
+        async with cynthia_host() as bot:
+            voice = FakeVoice()
+            voice.playing = "test"
+            guild = SimpleNamespace(id=1, voice_client=voice)
+            interaction = SimpleNamespace(
+                client=bot,
+                guild=guild,
+                user=SimpleNamespace(voice=SimpleNamespace(channel=voice.channel)),
+                response=SimpleNamespace(send_message=AsyncMock()),
+            )
+            await music_app.pause.callback(interaction)
+            assert voice.paused
+            assert isinstance(bot.music, music.MusicManager)
+            interaction.response.send_message.assert_awaited_once()
+
+    asyncio.run(run())
 
 
 def make_player(monkeypatch, failing=()):
